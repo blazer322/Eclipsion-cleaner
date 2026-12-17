@@ -1,0 +1,32 @@
+name: Сборка мода
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Скачать код
+        uses: actions/checkout@v4
+
+      - name: Установить Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Настроить Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Собрать jar
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon
+
+      - name: Выложить jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: eclipsion_cleaner-jar
+          path: build/libs/*.jar
